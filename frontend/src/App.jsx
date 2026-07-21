@@ -89,22 +89,22 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070b13] text-slate-100 flex flex-col selection:bg-purple-500/30 selection:text-purple-200">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-600 flex flex-col selection:bg-indigo-500/20 selection:text-indigo-900">
       
       {/* Top Banner Navigation */}
       <header className="sticky top-0 z-40 glass-panel border-b border-glass-border">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="relative flex items-center justify-center w-11 h-11 bg-gradient-to-tr from-purple-600 to-blue-500 rounded-xl shadow-lg shadow-purple-600/10 border border-purple-500/20 overflow-hidden">
+            <div className="relative flex items-center justify-center w-11 h-11 bg-gradient-to-tr from-indigo-600 to-sky-500 rounded-xl shadow-md border border-indigo-100 overflow-hidden">
               <Cpu className="w-5.5 h-5.5 text-white animate-pulse" />
             </div>
             <div>
-              <span className="font-extrabold text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400">
+              <span className="font-extrabold text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-slate-950 via-slate-800 to-slate-600">
                 PRESEИZ
               </span>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-ping" />
-                <span className="text-[9px] font-bold text-slate-500 tracking-wider uppercase">AI Face Core v1.0</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                <span className="text-[9px] font-bold text-slate-400 tracking-wider uppercase font-mono">AI Face Core v1.0</span>
               </div>
             </div>
           </div>
@@ -127,8 +127,8 @@ export default function App() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                     active 
-                      ? "bg-purple-600/10 border border-purple-500/30 text-purple-400 font-extrabold shadow-md shadow-purple-600/5 scale-[1.02]" 
-                      : "text-slate-400 border border-transparent hover:text-slate-200 hover:bg-slate-900/40"
+                      ? "bg-indigo-50 border border-indigo-200/60 text-indigo-650 font-extrabold shadow-sm scale-[1.01]" 
+                      : "text-slate-500 border border-transparent hover:text-slate-800 hover:bg-slate-100/70"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -185,14 +185,14 @@ export default function App() {
               <div className="lg:col-span-2 glass-panel p-6 rounded-2xl border border-glass-border flex flex-col h-[480px]">
                 <div className="flex justify-between items-center border-b border-glass-border pb-4 mb-4">
                   <div>
-                    <h3 className="font-bold text-white text-lg flex items-center gap-2">
-                      <Clock className="w-5 h-5 text-purple-400" /> Recent Scans Feed
+                    <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
+                      <Clock className="w-5 h-5 text-indigo-500" /> Recent Scans Feed
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1">Real-time check-in stream of recognized students</p>
+                    <p className="text-xs text-slate-450 mt-1">Real-time check-in stream of recognized students</p>
                   </div>
                   <button
                     onClick={fetchDashboardData}
-                    className="p-2 bg-slate-900 border border-slate-800 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition"
+                    className="p-2 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition"
                     title="Refresh Stats"
                   >
                     <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
@@ -212,26 +212,26 @@ export default function App() {
                     recentScans.map((scan) => (
                       <div 
                         key={scan.id} 
-                        className="flex items-center justify-between p-4 rounded-xl bg-slate-900/40 border border-slate-800/80 shadow-sm hover:border-purple-500/20 transition-all duration-150"
+                        className="flex items-center justify-between p-4 rounded-xl bg-slate-50/50 border border-slate-200 shadow-sm hover:border-indigo-150 transition-all duration-150"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-                            <UserCheck className="w-5 h-5 text-purple-400" />
+                          <div className="w-10 h-10 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center">
+                            <UserCheck className="w-5 h-5 text-indigo-650" />
                           </div>
                           <div>
-                            <p className="text-sm font-bold text-white">{scan.name}</p>
-                            <div className="flex items-center gap-1.5 text-[10px] text-slate-500 mt-1">
-                              <span className="font-mono">{scan.student_id}</span>
+                            <p className="text-sm font-bold text-slate-800">{scan.name}</p>
+                            <div className="flex items-center gap-1.5 text-[10px] text-slate-450 mt-1">
+                              <span className="font-semibold font-mono">{scan.student_id}</span>
                               <span>•</span>
                               <span>Similarity {Math.round(scan.similarity * 100)}%</span>
                             </div>
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-green-500/10 border border-green-500/25 text-green-400">
+                          <span className="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-100 text-emerald-650">
                             Present
                           </span>
-                          <p className="text-[10px] text-slate-500 font-mono mt-1.5">
+                          <p className="text-[10px] text-slate-450 font-mono mt-1.5">
                             {new Date(scan.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                           </p>
                         </div>
@@ -240,18 +240,17 @@ export default function App() {
                   )}
                 </div>
               </div>
-
               {/* Right Column: Mini Info Panel / Getting Started */}
               <div className="glass-panel p-6 rounded-2xl border border-glass-border flex flex-col justify-between h-[480px]">
                 <div>
-                  <h3 className="font-bold text-white text-lg flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-purple-400" /> AI Attendance Guide
+                  <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-indigo-500" /> AI Attendance Guide
                   </h3>
-                  <p className="text-xs text-slate-500 mt-1">Follow these steps to run the pipeline:</p>
-
-                  <ul className="mt-5 space-y-4 text-xs text-slate-300">
+                  <p className="text-xs text-slate-450 mt-1">Follow these steps to run the pipeline:</p>
+ 
+                  <ul className="mt-5 space-y-4 text-xs text-slate-655">
                     <li className="flex gap-3">
-                      <div className="w-5.5 h-5.5 shrink-0 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-bold text-purple-400 flex items-center justify-center font-mono">
+                      <div className="w-5.5 h-5.5 shrink-0 rounded-full bg-slate-50 border border-slate-200 text-[10px] font-bold text-indigo-650 flex items-center justify-center font-mono">
                         1
                       </div>
                       <p className="leading-relaxed">
@@ -259,7 +258,7 @@ export default function App() {
                       </p>
                     </li>
                     <li className="flex gap-3">
-                      <div className="w-5.5 h-5.5 shrink-0 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-bold text-purple-400 flex items-center justify-center font-mono">
+                      <div className="w-5.5 h-5.5 shrink-0 rounded-full bg-slate-50 border border-slate-200 text-[10px] font-bold text-indigo-650 flex items-center justify-center font-mono">
                         2
                       </div>
                       <p className="leading-relaxed">
@@ -267,7 +266,7 @@ export default function App() {
                       </p>
                     </li>
                     <li className="flex gap-3">
-                      <div className="w-5.5 h-5.5 shrink-0 rounded-full bg-slate-900 border border-slate-800 text-[10px] font-bold text-purple-400 flex items-center justify-center font-mono">
+                      <div className="w-5.5 h-5.5 shrink-0 rounded-full bg-slate-50 border border-slate-200 text-[10px] font-bold text-indigo-650 flex items-center justify-center font-mono">
                         3
                       </div>
                       <p className="leading-relaxed">
@@ -276,30 +275,30 @@ export default function App() {
                     </li>
                   </ul>
                 </div>
-
-                <div className="bg-slate-950/40 p-4 rounded-xl border border-slate-800/80">
+ 
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Backend API Status</span>
                   <div className="flex items-center justify-between mt-2.5">
-                    <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                      <span className="w-2 h-2 bg-green-500 rounded-full animate-ping" />
+                    <span className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                      <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
                       FastAPI Server Online
                     </span>
-                    <span className="text-[10px] font-bold text-purple-400 font-mono bg-purple-500/5 px-2 py-0.5 rounded border border-purple-500/10">
+                    <span className="text-[10px] font-bold text-indigo-650 font-mono bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">
                       Port 8000
                     </span>
-                  </div>
                 </div>
               </div>
             </div>
           </div>
-        )}
+        </div>
+      )}
 
         {/* VIEW 2: Scanner (Live Stream WebSocket Check-in) */}
         {activeTab === "scanner" && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div>
-              <h2 className="font-extrabold text-2xl text-white">Live Camera Recognition</h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <h2 className="font-extrabold text-2xl text-slate-850">Live Camera Recognition</h2>
+              <p className="text-xs text-slate-450 mt-1">
                 WebSocket-driven frame stream matching faces against registered student matrices
               </p>
             </div>
@@ -311,8 +310,8 @@ export default function App() {
         {activeTab === "enrollment" && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div>
-              <h2 className="font-extrabold text-2xl text-white">Enrollment Portal</h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <h2 className="font-extrabold text-2xl text-slate-850">Enrollment Portal</h2>
+              <p className="text-xs text-slate-450 mt-1">
                 Upload student metadata and capture multiple baseline images to generate reference vector face coordinates
               </p>
             </div>
@@ -324,8 +323,8 @@ export default function App() {
         {activeTab === "directory" && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div>
-              <h2 className="font-extrabold text-2xl text-white">Student Directory</h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <h2 className="font-extrabold text-2xl text-slate-850">Student Directory</h2>
+              <p className="text-xs text-slate-450 mt-1">
                 View, edit, and delete registered student profiles and baseline vector configurations
               </p>
             </div>
@@ -337,8 +336,8 @@ export default function App() {
         {activeTab === "logs" && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div>
-              <h2 className="font-extrabold text-2xl text-white">Attendance Logs</h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <h2 className="font-extrabold text-2xl text-slate-850">Attendance Logs</h2>
+              <p className="text-xs text-slate-450 mt-1">
                 Search, filter, manually override, and export check-in logs database records
               </p>
             </div>
@@ -350,8 +349,8 @@ export default function App() {
         {activeTab === "chatbot" && (
           <div className="space-y-6 animate-in fade-in duration-300">
             <div>
-              <h2 className="font-extrabold text-2xl text-white">Ask AI Analytics</h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <h2 className="font-extrabold text-2xl text-slate-850">Ask AI Analytics</h2>
+              <p className="text-xs text-slate-450 mt-1">
                 Translate natural language statements to SQL queries and return conversational insights from database
               </p>
             </div>

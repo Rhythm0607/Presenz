@@ -150,9 +150,9 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
   }, []);
 
   return (
-    <div className="glass-panel p-6 rounded-2xl border border-glass-border">
-      <div className="border-b border-glass-border pb-4 mb-6">
-        <h3 className="font-bold text-white text-lg">Student Enrollment Portal</h3>
+    <div className="glass-panel p-6 rounded-2xl border border-glass-border bg-white">
+      <div className="border-b border-slate-200 pb-4 mb-6">
+        <h3 className="font-bold text-slate-800 text-lg">Student Enrollment Portal</h3>
         <p className="text-xs text-slate-500 mt-1">Register new student metadata and capture baseline facial embeddings</p>
       </div>
 
@@ -161,7 +161,7 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
         <div className="flex-1 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">Student ID</label>
+              <label className="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Student ID</label>
               <input
                 type="text"
                 placeholder="e.g. STU12345"
@@ -169,12 +169,12 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
                 onChange={(e) => setStudentId(e.target.value)}
                 required
                 disabled={submitting}
-                className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none focus:border-purple-500 transition font-mono uppercase"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition font-mono uppercase"
               />
             </div>
             
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">Full Name</label>
+              <label className="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Full Name</label>
               <input
                 type="text"
                 placeholder="e.g. John Doe"
@@ -182,14 +182,14 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
                 onChange={(e) => setName(e.target.value)}
                 required
                 disabled={submitting}
-                className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none focus:border-purple-500 transition"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">Email Address</label>
+              <label className="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Email Address</label>
               <input
                 type="email"
                 placeholder="e.g. john.doe@university.edu"
@@ -197,17 +197,17 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={submitting}
-                className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none focus:border-purple-500 transition"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">Department</label>
+              <label className="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Department</label>
               <select
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
                 disabled={submitting}
-                className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 px-3.5 text-sm text-slate-300 focus:outline-none focus:border-purple-500 transition"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm text-slate-600 focus:outline-none focus:border-indigo-500 focus:bg-white transition"
               >
                 {departments.map((dept, i) => (
                   <option key={i} value={dept}>{dept}</option>
@@ -218,14 +218,14 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
 
           {/* Feedback messages */}
           {errorMsg && (
-            <div className="flex items-center gap-2 bg-red-500/10 text-red-400 p-3.5 rounded-xl border border-red-500/15 text-xs font-medium">
+            <div className="flex items-center gap-2 bg-red-50 text-red-650 p-3.5 rounded-xl border border-red-200 text-xs font-semibold">
               <AlertCircle className="w-5 h-5 shrink-0" />
               <p>{errorMsg}</p>
             </div>
           )}
 
           {successMsg && (
-            <div className="flex items-center gap-2 bg-green-500/10 text-green-400 p-3.5 rounded-xl border border-green-500/15 text-xs font-medium animate-pulse">
+            <div className="flex items-center gap-2 bg-green-50 text-green-655 p-3.5 rounded-xl border border-green-200 text-xs font-semibold">
               <CheckCircle className="w-5 h-5 shrink-0" />
               <p>{successMsg}</p>
             </div>
@@ -236,7 +236,7 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition shadow-lg shadow-purple-600/15"
+              className="w-full py-3 bg-indigo-600 hover:bg-indigo-550 disabled:bg-indigo-850 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition shadow-sm"
             >
               {submitting ? (
                 <>
@@ -253,12 +253,12 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
 
         {/* Capture Faces Camera Module */}
         <div className="w-full lg:w-96 flex flex-col gap-5">
-          <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wide">
+          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wide">
             Face Capture Baseline (3 Positions)
           </label>
 
           {/* Live Camera Box */}
-          <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
+          <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
             <video
               ref={videoRef}
               autoPlay
@@ -267,24 +267,24 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
               className={`w-full h-full object-cover scale-x-[-1] ${cameraActive ? "block" : "hidden"}`}
             />
             {cameraActive && (
-              <div className="absolute inset-0 border-2 border-dashed border-purple-500/40 pointer-events-none m-6 rounded-lg flex items-center justify-center">
-                <div className="text-[10px] text-purple-400 bg-slate-950/70 border border-purple-500/10 px-2 py-1 rounded font-bold uppercase">
+              <div className="absolute inset-0 border-2 border-dashed border-indigo-550/40 pointer-events-none m-6 rounded-lg flex items-center justify-center">
+                <div className="text-[10px] text-indigo-655 bg-white/95 border border-indigo-150 px-2 py-1 rounded font-bold uppercase shadow-sm">
                   Align Face Here
                 </div>
               </div>
             )}
             {!cameraActive && (
               <div className="flex flex-col items-center text-center p-4">
-                <CameraOff className="w-10 h-10 text-slate-700 mb-2 animate-pulse" />
+                <CameraOff className="w-10 h-10 text-slate-300 mb-2 animate-pulse" />
                 {cameraError ? (
-                  <p className="text-xs text-red-400 px-4">{cameraError}</p>
+                  <p className="text-xs text-red-655 px-4">{cameraError}</p>
                 ) : (
                   <>
                     <p className="text-xs text-slate-500 font-semibold">Webcam Capture Inactive</p>
                     <button
                       type="button"
                       onClick={startCamera}
-                      className="mt-3 px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition border border-slate-700"
+                      className="mt-3 px-3.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-650 rounded-lg text-xs font-bold transition border border-slate-200"
                     >
                       Start Camera
                     </button>
@@ -308,8 +308,8 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
                   disabled={!cameraActive}
                   className={`py-2 px-2 rounded-xl text-[10px] font-bold text-center transition border ${
                     photos[pos.key]
-                      ? "bg-green-500/10 border-green-500/20 text-green-400"
-                      : "bg-slate-900 border-slate-800/80 text-slate-400 hover:bg-slate-800 disabled:opacity-40"
+                      ? "bg-emerald-50 border-emerald-250 text-emerald-650"
+                      : "bg-slate-50 border-slate-200 text-slate-555 hover:bg-slate-100 disabled:opacity-40"
                   }`}
                 >
                   <Camera className="w-3.5 h-3.5 mx-auto mb-1 opacity-70" />
@@ -318,7 +318,7 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
 
                 {/* Captured Photo thumbnail */}
                 {photos[pos.key] ? (
-                  <div className="relative group aspect-[4/3] rounded-lg overflow-hidden border border-slate-800/80 shadow-md">
+                  <div className="relative group aspect-[4/3] rounded-lg overflow-hidden border border-slate-200 shadow-sm">
                     <img src={photos[pos.key]} alt={pos.key} className="w-full h-full object-cover scale-x-[-1]" />
                     <button
                       type="button"
@@ -330,7 +330,7 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
                     </button>
                   </div>
                 ) : (
-                  <div className="aspect-[4/3] rounded-lg border border-dashed border-slate-800/80 bg-slate-950/40 flex items-center justify-center text-[9px] text-slate-600 italic">
+                  <div className="aspect-[4/3] rounded-lg border border-dashed border-slate-200 bg-slate-50 flex items-center justify-center text-[9px] text-slate-400 italic">
                     No image
                   </div>
                 )}
@@ -342,7 +342,7 @@ export default function RegistrationPortal({ onRegistrationSuccess }) {
             <button
               type="button"
               onClick={stopCamera}
-              className="py-1.5 w-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-400 rounded-lg text-xs font-bold transition"
+              className="py-1.5 w-full bg-red-50 hover:bg-red-100/80 border border-red-200 text-red-650 rounded-lg text-xs font-bold transition"
             >
               Turn Off Camera
             </button>
